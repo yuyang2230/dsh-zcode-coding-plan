@@ -9,8 +9,13 @@
 
 **Subscribed to GLM Coding Plan but only ever use it in another client?** This DeepSeek
 Harness desktop plugin puts that already-paid quota to work inside DSH — dispatch heavy
-coding tasks through the official ZCode channel for **1.5× (150%) credit**, plus a real
-agent (file / Bash / MCP) and native multi-turn sessions.
+coding tasks through the official ZCode channel with a real agent (file / Bash / MCP)
+and native multi-turn sessions.
+
+> **Quota note (official docs, 2026-11-30):** the early ZCode-only “extra 1.5×”
+> promotion has ended. Current GLM Coding Plan and Team plans get **1.5× token
+> efficiency on GLM-5.4 versus GLM-5.3**; legacy V1 plans are excluded. See the
+> [ZCode FAQ](https://zcode.z.ai/cn/docs/qa#glm54-quota).
 
 ![Direct API key vs this plugin (via ZCode CLI)](docs/assets/comparison.svg)
 
@@ -35,7 +40,7 @@ Same GLM Coding Plan key, two very different outcomes.
 | Dimension | Direct API key (calling `open.bigmodel.cn/api/anthropic` yourself) | This plugin (via ZCode CLI) |
 | --- | --- | --- |
 | **Billing** | Draws down your **account balance** (pay-as-you-go, unrelated to the plan) | Draws down **plan credits** (the subscription you already paid for) |
-| **ZCode channel multiplier** | N/A — not an official designated tool, so no multiplier applies | **1.5× (150%)** plan credit consumption |
+| **Billing** | Draws down your **account balance** (pay-as-you-go, unrelated to the plan) | Draws down **plan credits** (the subscription you already paid for; the extra ZCode-only 1.5× promotion has ended) |
 | **Prerequisites** | Any Zhipu API key | **ZCode client installed** + an active **GLM Coding Plan** subscription |
 | **Agent capability** | Pure LLM call — only the model's own read/write/execute ability | Native **file / Bash / MCP / Hooks** — a complete agent |
 | **Multi-turn** | You implement session state, retries, context trimming | Native `--resume <sessionId>`; the client handles it |
@@ -143,7 +148,7 @@ Finally **restart the DSH desktop client**. The log should show:
 Say any of these to your agent and it goes through this plugin:
 
 - "run this refactor with zcode" / "hand this coding task to ZCode"
-- "save DSH quota" / "use the 150% plan credits"
+- "save DSH quota" / "let the Coding Plan take this heavy job"
 - "let GLM Coding Plan take this heavy job"
 
 The agent calls `zcode_quota` first, then decides whether to `zcode_call`.
@@ -271,6 +276,21 @@ The `config:` block in `cordis.patch.yml`. Everything is optional:
 
 Path resolution priority: **plugin config > `ZCODE_HOME` env var > platform detection**.
 
+## Child-process environment isolation
+
+The plugin passes only the environment variables the official CLI needs (`PATH`, locale,
+proxy and certificate settings, plus `ZCODE_*` / `DSH_*` / `OPENCODE_*` / `ELECTRON_*`).
+API keys, tokens, passwords, cloud credentials, and unrelated variables are **not inherited**
+by the child agent. If your local setup needs another variable, explicitly opt it in:
+
+```bash
+# comma-separated or whitespace-separated names
+ZCODE_INHERIT_ENV=MY_BUILD_FLAG,ANOTHER_FLAG
+```
+
+This reduces credential exposure because the ZCode agent can execute shell commands. It
+does not isolate its filesystem access or make the agent itself trustworthy.
+
 ---
 
 ## Compliance
@@ -322,9 +342,10 @@ Official docs: <https://zcode.z.ai/cn/docs>
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — conventions, pre-commit checks, **the two hard requirements for the provider config**
 - [CHANGELOG.md](CHANGELOG.md) — changelog
+- [SECURITY.md](SECURITY.md) — child-agent security boundary and reporting
 
 ```bash
-npm test                                # 3 suites, 114 assertions, zero billing (recommended)
+npm test                                # 5 suites, 204 assertions, zero billing (recommended)
 npm run check                           # environment self-check (needs ZCode installed)
 npm run test:smoke -- "reply with OK"   # real call (consumes plan credits!)
 ```

@@ -2,6 +2,26 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 修复
+
+- 修正已经结束的“ZCode 客户端额外 1.5 倍”活动说明：现行额度是 GLM-5.4 相对
+  GLM-5.3 的 1.5 倍 token 效率，历史 V1 不参与；同步更新中英文 README、对比文档、
+  排障文档和对比图。
+- 修复 `negative-gate` 测试中一处无效 mock 绑定，避免测试意外调用真实 ZCode 并消耗套餐额度。
+- 收紧 CI 权限为 `contents: read`，并将第三方 Action 固定到提交 SHA。
+
+### 安全
+
+- ZCode 子进程不再继承全部宿主环境变量，改为最小白名单/前缀继承；API Key、Token、
+  密码和云凭据默认不暴露给可执行任意命令的子 Agent。确需额外变量时，通过
+  `ZCODE_INHERIT_ENV` 显式 opt-in。
+
+### 新增
+
+- `test/env.test.mjs`：锁定子进程环境隔离、代理/路径保留和显式继承行为。
+
 ## [0.3.0] - 2026-10-09
 
 ### 新增

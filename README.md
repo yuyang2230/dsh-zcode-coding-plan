@@ -8,8 +8,12 @@
 [![ZCode](https://img.shields.io/badge/ZCode-3.x-8A2BE2)](https://zcode.z.ai/cn/docs)
 
 **买了 GLM Coding Plan，却只在别的客户端里用？** 这个 DSH 桌面端插件让那份已付费的套餐额度，
-在 DeepSeek Harness 会话里真正发挥作用——把编码重活派给官方 ZCode 通道，享受 **1.5 倍（150%）**额度，
-外加原生 Agent 能力（文件 / Bash / MCP）与多轮会话。
+在 DeepSeek Harness 会话里真正发挥作用——把编码重活派给官方 ZCode 通道，使用原生 Agent 能力
+（文件 / Bash / MCP）与多轮会话。
+
+> **额度口径（2026-11-30 官方文档）**：ZCode 早期“客户端额外 1.5 倍”限时活动已经结束。
+> 现行 GLM Coding Plan 与团队版在 **GLM-5.4** 上享有相对 GLM-5.3 的 **1.5 倍 token 效率**；
+> 历史 V1 套餐不参与。参见 [ZCode 官方 FAQ](https://zcode.z.ai/cn/docs/qa#glm54-quota)。
 
 ![直连 API Key 与经 ZCode 官方 CLI 的对比](docs/assets/comparison.svg)
 
@@ -33,7 +37,7 @@
 | 维度 | 直连 API Key（自己调 `open.bigmodel.cn/api/anthropic`） | 本插件（经 ZCode 官方 CLI） |
 | --- | --- | --- |
 | **计费口径** | 扣**账户余额**（按量付费，与套餐无关） | 扣**套餐积分**（你已付费的订阅额度） |
-| **ZCode 渠道倍率** | 不适用——非官方指定工具，无倍率概念 | **1.5 倍（150%）**套餐额度消耗 |
+| **额度口径** | 扣**账户余额**（按量付费，与套餐无关） | 扣**套餐积分**（你已付费的订阅额度；ZCode 额外 1.5 倍活动已结束） |
 | **前置条件** | 任意智谱 API Key 即可 | 需装 **ZCode 客户端** + 有 **GLM Coding Plan 订阅** |
 | **Agent 能力** | 纯 LLM 调用，只有模型本身的读写/执行能力 | 原生**文件 / Bash / MCP / Hooks**，是完整 agent |
 | **多轮续接** | 自己实现会话状态，自己管重试与上下文裁剪 | 原生 `--resume <sessionId>`，客户端负责 |
@@ -132,6 +136,15 @@ node scripts/setup-check.mjs          # 环境自检，退出码 0 = 就绪
 [dsh-zcode-coding-plan] tools zcode_call + zcode_quota registered; zcode=… cjs=… override=… probe=windows-paths
 ```
 
+### 子进程环境隔离
+
+插件默认只向 ZCode 子进程传递 PATH、HOME、代理、ZCode/DSH/OpenCode 必要配置等白名单变量，
+**不会继承其他 API Key、云凭据或密码**。如确有额外变量需要传递，用逗号分隔显式声明：
+
+```bash
+ZCODE_INHERIT_ENV=MY_SAFE_VARIABLE,ANOTHER_SAFE_VARIABLE
+```
+
 ---
 
 ## 用法
@@ -141,7 +154,7 @@ node scripts/setup-check.mjs          # 环境自检，退出码 0 = 就绪
 跟 agent 这么说就会走本插件：
 
 - 「用 zcode 跑这个重构」「把编码任务派给 ZCode」
-- 「省 DSH 额度」「吃 150% 配额」
+- 「省 DSH 额度」「让 Coding Plan 干这个重活」
 - 「让 GLM Coding Plan 干这个重活」
 
 agent 会先 `zcode_quota` 查余量，再决定是否 `zcode_call` 派活。
@@ -302,9 +315,10 @@ for r in con.execute('select session_id, provider_id, model_id, status, input_to
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 开发约定、提交前检查、**provider 配置的两个硬性要求**
 - [CHANGELOG.md](CHANGELOG.md) — 变更记录
+- [SECURITY.md](SECURITY.md) — 子 Agent 安全边界与漏洞上报
 
 ```bash
-npm test                                # 三套测试，114 断言，零计费（推荐）
+npm test                                # 五套测试，204 断言，零计费（推荐）
 npm run check                           # 环境自检（需要装了 ZCode）
 npm run test:smoke -- "回复两个字：就绪"   # 真实调用（消耗套餐额度！）
 ```
