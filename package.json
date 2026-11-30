@@ -1,6 +1,6 @@
 {
   "name": "dsh-zcode-coding-plan",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DeepSeek Harness desktop plugin that calls GLM Coding Plan models through the official ZCode CLI. Uses the paid Coding Plan channel with native agent tools, context caching, quota-aware routing, and multi-turn sessions. The old ZCode-only 1.5x promotion has ended; current plans get 1.5x token efficiency on GLM-5.4 versus GLM-5.3.",
   "type": "module",
   "main": "lib/index.js",
