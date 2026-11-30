@@ -5,19 +5,19 @@
 ## 开发环境
 
 - Node.js **18+**（开发时用 22 验证）
-- 无需安装 ZCode、无需套餐 Key —— 三套测试全部使用 mock spawn，**零计费**、不依赖外部程序
+- 无需安装 ZCode、无需套餐 Key —— 五套测试全部使用 mock spawn，**零计费**、不依赖外部程序
 
 ## 常用命令
 
 ```bash
-npm test          # 三套测试：register / gate / negative-gate（不产生任何真实调用）
+npm test          # 五套测试：register / schema / gate / negative-gate / env（不产生任何真实调用）
 npm run check     # 环境自检（需要真的装了 ZCode 才有意义）
 npm run test:smoke  # 真实端到端调用 —— 会消耗套餐积分，慎用
 ```
 
 ## 提交前必须保证
 
-1. `npm test` 全绿（114 断言）
+1. `npm test` 全绿（204 断言）
 2. 新增行为在 `test/` 里有对应断言；**测试不得发起真实调用**
 3. 涉及 ZCode 行为的改动，同步更新 `docs/how-it-works.md`
 4. **绝不提交** `zcode-provider-override.json`（内含用户真实 Key，`.gitignore` 已挡，但请再确认）

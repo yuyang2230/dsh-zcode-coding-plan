@@ -199,7 +199,7 @@ ls -l ~/.dsh/zcode-provider-override.json
 
 ### 注意计费口径
 
-ZCode 渠道标注 **1.5 倍（150%）** 消耗。所以同样的活，套餐额度掉得比预期快 —— 这是渠道倍率，不是 bug。
+ZCode 早期“客户端额外 1.5 倍”限时活动已经结束。当前 GLM Coding Plan 与团队版在 **GLM-5.4** 上享有相对 GLM-5.3 的 **1.5 倍 token 效率**，历史 V1 不参与。若看到旧版本文案里的“150% 消耗”，那描述的是已结束活动，不代表现行规则。详见 [官方额度说明](https://zcode.z.ai/cn/docs/qa#glm54-quota)。
 
 ### 等待刷新
 

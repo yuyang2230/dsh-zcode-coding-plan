@@ -1,7 +1,7 @@
 {
   "name": "dsh-zcode-coding-plan",
   "version": "0.3.0",
-  "description": "DeepSeek Harness desktop plugin that calls GLM Coding Plan models through the official ZCode CLI. Rides the ZCode channel (1.5x plan credits, context caching, native agent tools) via per-spawn provider-override env. Registers zcode_call (task dispatch, supports --resume multi-turn) and zcode_quota (plan headroom query).",
+  "description": "DeepSeek Harness desktop plugin that calls GLM Coding Plan models through the official ZCode CLI. Uses the paid Coding Plan channel with native agent tools, context caching, quota-aware routing, and multi-turn sessions. The old ZCode-only 1.5x promotion has ended; current plans get 1.5x token efficiency on GLM-5.4 versus GLM-5.3.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -18,7 +18,7 @@
   ],
   "scripts": {
     "check": "node scripts/setup-check.mjs",
-    "test": "node test/register.test.mjs && node test/schema.test.mjs && node test/gate.test.mjs && node test/negative-gate.test.mjs",
+    "test": "node test/register.test.mjs && node test/schema.test.mjs && node test/gate.test.mjs && node test/negative-gate.test.mjs && node test/env.test.mjs",
     "test:smoke": "node scripts/e2e-smoke.mjs",
     "install:helper": "node scripts/install.mjs",
     "override": "node scripts/generate-override.mjs",
