@@ -112,7 +112,7 @@ console.log('[1] 阈值配成必拒 → quota_insufficient，且完全不 spawn 
   console.log(`    error: ${r.error}`)
 }
 
-console.log('\n[2] force:true 旁路闸门（放行并真的派活）')
+console.log('\n[2] force:true 旁路闸门（放行并调用 mock spawn）')
 {
   const stub = makeStub({
     plan: 'pro', window_weighted: 40, window_cap: 400, week_weighted: 200, weekly_cap: 2000,
@@ -131,7 +131,7 @@ console.log('\n[2] force:true 旁路闸门（放行并真的派活）')
   void call
   const r = await call2.execute({ prompt: '回复OK', force: true }, { signal: new AbortController().signal })
   check('force bypassed the gate and spawned ZCode', spawned === 1, `spawned=${spawned}`)
-  check('force got a real response', r && r.response === 'FORCED-OK', JSON.stringify(r))
+  check('force got the canned mock response', r && r.response === 'FORCED-OK', JSON.stringify(r))
 }
 
 console.log('\n[3] 未配置 quotaScript → fail-open，直接派活')
